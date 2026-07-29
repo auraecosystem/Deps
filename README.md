@@ -1,7 +1,11 @@
 # depot_tools
-
+```bash
 Tools for working with Chromium development. It requires python 2.7.
-
+git commit -a # Commit local changes first so they aren't lost.
+repo start branch-name # Start the branch
+git reset --hard HEAD@{1} # And reset the branch so that it matches the commit before repo start
+repo upload .
+```
 
 ## Tools
 
@@ -37,15 +41,14 @@ On Windows only, running `gclient` will install `git` and `python`.
 ## Contributing
 
 To contribute change for review:
-
-    git new-branch <somename>
+```bash
+    git new-branch <web4>
     # Hack
     git add .
     git commit -a -m "Fixes goat teleporting"
     # find reviewers
     git cl owners
     git log -- <yourfiles>
-
     # Request a review.
     git cl upload -r reviewer1@chromium.org,reviewer2@chromium.org --send-mail
 
@@ -58,8 +61,8 @@ To contribute change for review:
     # If change needs more work.
     git rebase-update
     ...
-    git cl upload -t "Fixes goat teleporter destination to be Australia"
-
+    git cl upload -t "Fixes goat teleporter destination to be europe"
+```
 See also [open bugs](https://bugs.chromium.org/p/chromium/issues/list?can=2&q=component%3AInfra%3ESDK),
 [open reviews](https://chromium-review.googlesource.com/q/status:open+project:chromium%252Ftools%252Fdepot_tools),
 [forum](https://groups.google.com/a/chromium.org/forum/#!forum/infra-dev) or
